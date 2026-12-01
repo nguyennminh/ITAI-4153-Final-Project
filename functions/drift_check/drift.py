@@ -91,7 +91,45 @@ def alerts(stats: dict[str, Any], thresholds: dict[str, Any]) -> list[str]:
            ``missing_increase``: ``f"{name}: missing {ref:.0%} -> {now:.0%}"``.
         4. If ``score_psi`` is at least ``score_psi_alert``: ``f"scores: PSI {psi:.2f}"``.
     """
-    raise NotImplementedError("TODO(student): which alerts fire")
+
+    fired = []
+
+    # 1. Ignore windows with too few predictions.
+    if stats["requests"] < thresholds["min_requests"]:
+        return []
+
+    features = stats["features"]
+
+    # 2. Check feature PSI in alphabetical order.
+    for name in sorted(features):
+        feature = features[name]
+        psi = feature["psi"]
+
+        if psi >= thresholds["psi_alert"]:
+            fired.append(f"{name}: PSI {psi:.2f}")
+
+    # 3. Check increases in missing values.
+    for name in sorted(features):
+        feature = features[name]
+
+        missing_ref = feature["missing_ref"]
+        missing_now = feature["missing_now"]
+
+        if missing_now - missing_ref >= thresholds["missing_increase"]:
+            fired.append(
+                f"{name}: missing "
+                f"{missing_ref:.0%} -> {missing_now:.0%}"
+            )
+
+    # 4. Check prediction-score PSI.
+    score_psi = stats["score_psi"]
+
+    if score_psi >= thresholds["score_psi_alert"]:
+        fired.append(f"scores: PSI {score_psi:.2f}")
+
+    return fired
+
+    # raise NotImplementedError("TODO(student): which alerts fire")
 
 
 # PROVIDED

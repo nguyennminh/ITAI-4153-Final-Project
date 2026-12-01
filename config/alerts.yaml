@@ -4,17 +4,18 @@
 #
 # TODO(student): set every value, and keep the reasons in docs/runbook.md.
 
-psi_alert: null            # alert when a watched feature's PSI is at least this (Week 6: 0.25
+psi_alert: 0.10            # alert when a watched feature's PSI is at least this (Week 6: 0.25
                            # is "major")
-missing_increase: null     # alert when a watched feature's missing share rises by at least
+missing_increase: 0.10     # alert when a watched feature's missing share rises by at least
                            # this many points (0.10 = 10 points), compared with training
-score_psi_alert: null      # alert when the PSI of the SCORES is at least this
-min_requests: null         # do not judge a window with fewer predictions than this (too few
+score_psi_alert: 0.10      # alert when the PSI of the SCORES is at least this
+min_requests: 200          # do not judge a window with fewer predictions than this (too few
                            # to measure a PSI: Week 6 used batches of 1,000)
 
 window_minutes: 60         # the check looks at the predictions of the last 60 minutes
 cooldown_hours: 6          # after starting a retrain, do not start another for this long
 
 top_features: 20           # watch your 20 most important features (SHAP, Week 6) ...
-extra_features: []         # ... plus these. TODO(student): add the features your Week 6
+extra_features: [AMT_INCOME_TOTAL, EXT_SOURCE_3, ANNUITY_INCOME_RATIO, CREDIT_INCOME_RATIO]         
+                           # ... plus these. TODO(student): add the features your Week 6
                            # diagnosis found in batch 2, by name, for example [A, B]

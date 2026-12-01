@@ -137,7 +137,7 @@ gcloud iam service-accounts add-iam-policy-binding $BUILD_SA \
 ## 7. Deploy the function (3-5 minutes)
 
 ```bash
-cd ~ && rm -rf <repo> && git clone https://github.com/<your-account>/<repo>.git && cd <repo>
+cd ~ && rm -rf ITAI-4153-Final-Project && git clone https://github.com/nguyennminh/ITAI-4153-Final-Project.git && cd ITAI-4153-Final-Project
 gcloud functions deploy drift-check --gen2 --region=$REGION --runtime=python311 \
     --source=functions/drift_check --entry-point=check --trigger-http \
     --no-allow-unauthenticated --service-account=$FN_SA \

@@ -25,10 +25,10 @@ your Wednesday pull request (with `functions/`, `cloudbuild_retrain.yaml`, and y
 ## 0. Settings (every time Cloud Shell opens or reconnects)
 
 ```bash
-gcloud config set project <your-project-id>
+gcloud config set project credit-risk-group4-513720
 PROJECT=$(gcloud config get-value project)
 REGION=us-central1
-BUCKET=<your bucket's name>
+BUCKET=credit-risk-models-group4
 URL=$(gcloud run services describe credit-risk-api --region=$REGION --format='value(status.url)')
 BUILD_SA=$(gcloud builds triggers describe pr-checks --format='value(serviceAccount)' | sed 's|.*/||')
 FN_SA=drift-check@$PROJECT.iam.gserviceaccount.com
@@ -89,7 +89,7 @@ gcloud iam service-accounts add-iam-policy-binding $API_SA \
 2. **Source:** your repository (the one connected in Week 4), **Branch:** `main`.
 3. **Configuration:** Cloud Build configuration file, location **Repository**, file
    `cloudbuild_retrain.yaml`.
-4. **Advanced → Substitution variables → Add variable:** `_BUCKET` = your bucket's name
+4. **Advanced → Substitution variables → Add variable:** `_BUCKET` = credit-risk-models-group4
    (no `gs://`).
 5. **Service account:** the same one as `pr-checks` (`$BUILD_SA`). **Create**.
 

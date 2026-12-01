@@ -5,10 +5,6 @@
 
 Team: Group 4
 
-# The automated loop (Week 7)
-
-Team: Group 4
-
 | Part | Value |
 |---|---|
 | Drift-check function URL | Cloud Run function `drift-check`, Gen 2, region `us-central1`. Retrieve its exact URL using `gcloud functions describe drift-check --gen2 --region=us-central1 --format='value(serviceConfig.uri)'`. |
